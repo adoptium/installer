@@ -276,9 +276,9 @@ The MSI is authored with `<MajorUpgrade AllowSameVersionUpgrades="yes" />` so th
 
 Things to be aware of:
 
-- An `UPGRADE_CODE_SEED` must be set at build time so that all packages of a product line share the same `UpgradeCode`; otherwise no upgrade happens.
+- An `UPGRADE_CODE_SEED` must be set consistently at build time so that packages of a product line share the same `UpgradeCode`; otherwise no upgrade happens. The repository's `wix\Jenkinsfile` already supplies a default seed, so no change is needed when using that default. Direct or custom builds must supply the same seed.
 - Because Windows Installer ignores the 4th version field, packages that differ only in the 4th field are treated as equal. Installing an older re-spin (e.g. `25.0.5.102` over `25.0.5.103`) also replaces the installed package and is **not** blocked as a downgrade. Downgrades across the first 3 fields (e.g. `25.0.6` -> `25.0.5`) are still blocked.
-- Running the same MSI again (or a rebuild with the same version) performs a remove-and-reinstall instead of reporting that the product is already installed.
+- A rebuild with a different `ProductCode` but the same version removes and reinstalls the product. Rerunning the same MSI follows the usual maintenance behavior instead.
 - `wix msi validate` reports an ICE61 warning for this authoring. It is expected and does not fail the build.
 
 ## Troubleshooting
