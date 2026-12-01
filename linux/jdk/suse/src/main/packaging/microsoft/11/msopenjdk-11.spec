@@ -5,7 +5,7 @@
 #  $ rpmdev-vercmp 11.0.13.0.1___7 11.0.13.0.0+8
 #  11.0.13.0.0___8 == 11.0.13.0.0+8
 %global spec_version 11.0.33.1
-%global spec_release 1
+%global spec_release 2
 %global priority 1111
 
 %global source_url_base https://aka.ms/download-jdk
@@ -219,6 +219,8 @@ fi
 %{prefix}
 
 %changelog
+* Wed Nov 25 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 11.0.33.1-2
+- Microsoft 11.0.33.1+1 initial release 2.
 * Tue Nov 17 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 11.0.33.1-1
 - Microsoft 11.0.33.1+1 initial release.
 * Tue Nov 03 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 11.0.33-1
