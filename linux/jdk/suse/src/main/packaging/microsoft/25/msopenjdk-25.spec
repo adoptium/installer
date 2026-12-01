@@ -5,7 +5,7 @@
 #  $ rpmdev-vercmp 25.0.0.0.0___25.0.0.0.0+1
 #  25.0.0.0.0___1 == 25.0.0.0.0+35
 %global spec_version 25.0.5.1
-%global spec_release 1
+%global spec_release 2
 %global priority 1251
 
 %global source_url_base https://aka.ms/download-jdk
@@ -207,6 +207,8 @@ fi
 %{prefix}
 
 %changelog
+* Wed Nov 25 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-2
+- Microsoft 25.0.5.1+2 initial release 2.
 * Tue Nov 17 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-1
 - Microsoft 25.0.5.1+2 initial release.
 * Sat Oct 24 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.0.2-1
