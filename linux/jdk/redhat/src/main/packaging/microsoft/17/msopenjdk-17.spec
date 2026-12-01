@@ -2,7 +2,7 @@
 # Only [A-Za-z0-9.] allowed in version:
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Versioning/#_upstream_uses_invalid_characters_in_the_version
 %global spec_version 17.0.21.1
-%global spec_release 1
+%global spec_release 2
 %global priority 1161
 
 %global source_url_base https://aka.ms/download-jdk
@@ -217,6 +217,8 @@ fi
 /usr/lib/tmpfiles.d/%{name}.conf
 
 %changelog
+* Wed Nov 25 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 17.0.21.1-2
+- Microsoft 17.0.21.1+2 initial release 2.
 * Tue Nov 17 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 17.0.21.1-1
 - Microsoft 17.0.21.1+2 initial release.
 * Thu Oct 22 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 17.0.21.0.2-1

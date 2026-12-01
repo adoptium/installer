@@ -1,3 +1,9 @@
+msopenjdk-17 (17.0.21.1-2) STABLE; urgency=medium
+
+  * Microsoft 17.0.21.1-2 release.
+
+ -- Microsoft Package Maintainers <openjdk@microsoft.com>  Wed, 25 Nov 2026 19:30:35 +0000
+
 msopenjdk-17 (17.0.21.1-1) STABLE; urgency=medium
 
   * Microsoft 17.0.21.1-1 release.
