@@ -1,8 +1,8 @@
-%global upstream_version 25.0.5.0.2+1
+%global upstream_version 25.0.5.1+2
 # Only [A-Za-z0-9.] allowed in version:
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Versioning/#_upstream_uses_invalid_characters_in_the_version
-%global spec_version 25.0.5.0.2
-%global spec_release 1
+%global spec_version 25.0.5.1
+%global spec_release 2
 %global priority 2511
 
 %global source_url_base https://aka.ms/download-jdk
@@ -257,5 +257,11 @@ fi
 %ghost %{jvmdir}/jre-25-openjdk
 
 %changelog
+* Wed Nov 18 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-2
+- Microsoft 25.0.5.1+2 initial release 2.
+* Tue Nov 17 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-1
+- Microsoft 25.0.5.1+2 initial release.
+* Thu Nov 12 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.0.2-2
+- Microsoft 25.0.5.0.2+1 initial release 2.
 * Sat Oct 24 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.0.2-1
 - Microsoft 25.0.5.0.2+1 initial release.
