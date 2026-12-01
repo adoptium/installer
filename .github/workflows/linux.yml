@@ -79,12 +79,28 @@ jobs:
                   continue
                 fi
                 version=$(echo $file | cut -d'/' -f 8)
+                subdir=""
+                packaging_dir=""
+                # if version is not numeric, treat it as a subdirectory and inspect the next path segment
+                if ! [[ $version =~ ^[0-9]+$ ]]; then
+                  subdir=$version
+                  version=$(echo $file | cut -d'/' -f 9)
+                  if ! [[ $version =~ ^[0-9]+$ ]]; then
+                    echo "error: Invalid version directory '$version' for $file"
+                    exit 1
+                  fi
+                  packaging_dir="src/main/packaging/$name/$subdir/$version"
+                fi
                 # if version in skipped_versions skip
                 if [[ $skipped_versions == *"$version"* ]]; then
                   continue
                 fi
 
-                matrix+='{"image_type":"'"$type"'","distro":"'"$distro"'","product":{"name":"'"$name"'","version":"'"$version"'"}},'
+                if [[ -n $subdir ]]; then
+                  matrix+='{"image_type":"'"$type"'","distro":"'"$distro"'","product":{"name":"'"$name"'","subdir":"'"$subdir"'","version":"'"$version"'","packaging_dir":"'"$packaging_dir"'"}},'
+                else
+                  matrix+='{"image_type":"'"$type"'","distro":"'"$distro"'","product":{"name":"'"$name"'","version":"'"$version"'"}},'
+                fi
               ;;
             esac
           done
@@ -132,7 +148,7 @@ jobs:
           path: '**/build/test-results/**/TEST-*.xml'
 
   check-packages:
-    name: "Check ${{ matrix.image_type }} on ${{ matrix.product.name }} ${{ matrix.product.version }} ${{ matrix.distro }}"
+    name: "Check ${{ matrix.image_type }} on ${{ matrix.product.name }}${{ matrix.product.subdir && format(' {0}', matrix.product.subdir) || '' }} ${{ matrix.product.version }} ${{ matrix.distro }}"
     if: github.event_name == 'pull_request' || github.repository_owner != 'adoptium'
     needs: generate-matrix
     runs-on: ubuntu-latest
@@ -158,7 +174,7 @@ jobs:
         run: |
           export _JAVA_OPTIONS="-Xmx4G"
           export DOCKER_BUILDKIT=1
-          ./gradlew --parallel package$( echo "${{ matrix.image_type }}" | tr [DKRE] [dkre] )${{ matrix.distro }} check${{ matrix.image_type }}${{ matrix.distro }} -PPRODUCT=${{ matrix.product.name }} -PPRODUCT_VERSION=${{ matrix.product.version }} --stacktrace
+          ./gradlew --parallel package$( echo "${{ matrix.image_type }}" | tr [DKRE] [dkre] )${{ matrix.distro }} check${{ matrix.image_type }}${{ matrix.distro }} -PPRODUCT=${{ matrix.product.name }} -PPRODUCT_VERSION=${{ matrix.product.version }}${{ matrix.product.packaging_dir && format(' -PPACKAGING_DIR={0}', matrix.product.packaging_dir) || '' }} --stacktrace
 
       - name: Relocate test results
         if: always() # always run even if the previous step fails
@@ -169,7 +185,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() # always run even if the previous step fails
         with:
-          name: test-results-${{ matrix.product.name }}-${{ matrix.product.version }}-${{ matrix.distro }}-${{ matrix.image_type }}
+          name: test-results-${{ matrix.product.name }}-${{ matrix.product.subdir && format('{0}-', matrix.product.subdir) || '' }}${{ matrix.product.version }}-${{ matrix.distro }}-${{ matrix.image_type }}
           path: '**/build/test-results/**/TEST-*.xml'
 
   merge-results:
