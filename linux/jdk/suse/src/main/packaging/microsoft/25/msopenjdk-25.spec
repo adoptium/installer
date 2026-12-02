@@ -1,11 +1,11 @@
-%global upstream_version 25.0.5.0.2+1
+%global upstream_version 25.0.5.1+2
 # Only [A-Za-z0-9.] allowed in version:
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Versioning/#_upstream_uses_invalid_characters_in_the_version
 # also not very intuitive:
 #  $ rpmdev-vercmp 25.0.0.0.0___25.0.0.0.0+1
 #  25.0.0.0.0___1 == 25.0.0.0.0+35
-%global spec_version 25.0.5.0.2
-%global spec_release 1
+%global spec_version 25.0.5.1
+%global spec_release 2
 %global priority 1251
 
 %global source_url_base https://aka.ms/download-jdk
@@ -207,6 +207,10 @@ fi
 %{prefix}
 
 %changelog
+* Wed Nov 25 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-2
+- Microsoft 25.0.5.1+2 initial release 2.
+* Tue Nov 17 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.1-1
+- Microsoft 25.0.5.1+2 initial release.
 * Sat Oct 24 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.5.0.2-1
 - Microsoft 25.0.5.0.2+1 initial release.
 * Wed Aug 12 2026 Microsoft Package Maintainers <openjdk@microsoft.com> 25.0.4.1-1
