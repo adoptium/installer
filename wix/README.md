@@ -266,9 +266,20 @@ msiexec /i OpenJDK11-jdk_x64_windows_hotspot-11.0.3.9.msi REINSTALL=ALL REINSTAL
 Upgradable MSI work only for first 3 digit from the build number (due to MSI limitation) : [Details](https://learn.microsoft.com/windows/win32/msi/productversion)
 
 - Upgradable : 8.0.2.1 -> 8.0.3.1 Yes
-- Upgradable : 8.0.2.1 -> 8.0.2.2 No ( You must uninstall previous msi and install new one )
+- Upgradable : 8.0.2.1 -> 8.0.2.2 Yes ( same-version upgrade, see below )
 - Upgradable : 8.0.2.1 -> 8.1.2.1 Yes
 - Upgradable : 8.0.2.1 -> 11.0.2.1 No ( Adoptium does not provide upgrade for different major version ( jdk 8 -> jdk 11 ) (You can keep both or uninstall older jdk yourself )
+
+### Same-version upgrades (package re-spins)
+
+The MSI is authored with `<MajorUpgrade AllowSameVersionUpgrades="yes" />` so that a re-spin of the same OpenJDK release (for example `25.0.5.102` -> `25.0.5.103`, where only the 4th field differs) replaces the installed package instead of installing side by side.
+
+Things to be aware of:
+
+- An `UPGRADE_CODE_SEED` must be set consistently at build time so that packages of a product line share the same `UpgradeCode`; otherwise no upgrade happens. The repository's `wix\Jenkinsfile` already supplies a default seed, so no change is needed when using that default. Direct or custom builds must supply the same seed.
+- Because Windows Installer ignores the 4th version field, packages that differ only in the 4th field are treated as equal. Installing an older re-spin (e.g. `25.0.5.102` over `25.0.5.103`) also replaces the installed package and is **not** blocked as a downgrade. Downgrades across the first 3 fields (e.g. `25.0.6` -> `25.0.5`) are still blocked.
+- A rebuild with a different `ProductCode` but the same version removes and reinstalls the product. Rerunning the same MSI follows the usual maintenance behavior instead.
+- `wix msi validate` reports an ICE61 warning for this authoring. It is expected and does not fail the build.
 
 ## Troubleshooting
 
