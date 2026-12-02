@@ -8,6 +8,10 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
+## 2026-11-30
+### Changed
+- MSI packages now allow same-version upgrades, so a re-spin that differs only in the 4th version field (e.g. `25.0.5.102` -> `25.0.5.103`) replaces the installed package instead of installing side by side.
+
 ## 2026-11-11
 ### Added
 - Windows Installer builds can optionally display a fail-open sponsored image served by a configurable HTTPS endpoint.
