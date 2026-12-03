@@ -190,7 +190,9 @@ class LinuxPackaging {
 			def registry          = containerRegistry(project)
 			def inputPath         = localBuild ? inputDir(project) : null
 			def buildLocalFlag    = localBuild ? localBuildStatus(project) : null
+			def resolvedPackagingDir = packagingDir(project, prod, prodVersion)
 			def execHelper        = project.objects.newInstance(ExecHelper)
+			inputs.dir(resolvedPackagingDir)
 
 			doLast {
 				validateProductDir(project, prod, prodVersion)
@@ -200,7 +202,7 @@ class LinuxPackaging {
 
 				// Copy packaging templates into build dir
 				project.copy {
-					from(packagingDir(project, prod, prodVersion))
+					from(resolvedPackagingDir)
 					into("${project.buildDir}/generated/packaging")
 				}
 
