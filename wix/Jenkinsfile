@@ -47,6 +47,7 @@ pipeline {
                     )
                     cd %WORKSPACE%\\wix
                     set DEBUG=true
+                    set ADVERT_API_URL=https://newsroom.eclipse.org/api/ads
                     call Build.OpenJDK_generic.cmd
                 '''
             }
