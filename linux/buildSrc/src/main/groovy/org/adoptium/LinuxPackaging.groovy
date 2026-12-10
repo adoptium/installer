@@ -133,6 +133,14 @@ class LinuxPackaging {
 		p.rootProject.hasProperty('CONTAINER_REGISTRY') ? p.rootProject.CONTAINER_REGISTRY.toString() : ''
 	}
 
+	private static File packagingDir(Project p, String prod, Integer prodVersion) {
+		if (p.rootProject.hasProperty('PACKAGING_DIR')) {
+			return p.file(p.rootProject.PACKAGING_DIR.toString())
+		} else {
+			return p.file("src/main/packaging/${prod}/${prodVersion}")
+		}
+	}
+
 	// ── Task creation ──────────────────────────────────────────────────────
 
 	private static void createTasks(Project project, Map config) {
@@ -182,7 +190,9 @@ class LinuxPackaging {
 			def registry          = containerRegistry(project)
 			def inputPath         = localBuild ? inputDir(project) : null
 			def buildLocalFlag    = localBuild ? localBuildStatus(project) : null
+			def resolvedPackagingDir = packagingDir(project, prod, prodVersion)
 			def execHelper        = project.objects.newInstance(ExecHelper)
+			inputs.dir(resolvedPackagingDir)
 
 			doLast {
 				validateProductDir(project, prod, prodVersion)
@@ -192,7 +202,7 @@ class LinuxPackaging {
 
 				// Copy packaging templates into build dir
 				project.copy {
-					from("src/main/packaging/${prod}/${prodVersion}/")
+					from(resolvedPackagingDir)
 					into("${project.buildDir}/generated/packaging")
 				}
 
@@ -275,7 +285,7 @@ class LinuxPackaging {
 	// ── Helpers ────────────────────────────────────────────────────────────
 
 	private static void validateProductDir(Project project, String prod, Integer prodVersion) {
-		if (!project.file("src/main/packaging/${prod}/${prodVersion}").exists()) {
+		if (!packagingDir(project, prod, prodVersion).exists()) {
 			throw new IllegalArgumentException("Unknown product ${prod}/${prodVersion}")
 		}
 	}
